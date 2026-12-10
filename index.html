@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A simple course enrollment dashboard">
+  <title>Course Enrollment Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Campus home"><span class="brand-mark">C</span><span>Campus<span class="brand-light">Portal</span></span></a>
+      <span class="topbar-label">STUDENT SERVICES</span>
+    </header>
+
+    <section class="intro">
+      <div class="eyebrow"><span class="live-dot"></span> COURSE MANAGEMENT</div>
+      <h1>Enrollment overview</h1>
+      <p>Explore course registrations and see who's learning what.</p>
+    </section>
+
+    <section class="controls" aria-label="Enrollment filters">
+      <label>Department
+        <select id="department-filter" aria-label="Filter by department"></select>
+      </label>
+      <label>Course
+        <select id="course-filter" aria-label="Filter by course"></select>
+      </label>
+      <span class="record-count" id="record-count" aria-live="polite"></span>
+    </section>
+
+    <section class="stats" aria-label="Enrollment statistics">
+      <article class="stat-card"><div class="stat-top"><span>STUDENTS SHOWN</span><span class="stat-icon violet">◉</span></div><strong id="students-total">0</strong><small>In selected department</small></article>
+      <article class="stat-card"><div class="stat-top"><span>COURSE ENROLLMENTS</span><span class="stat-icon blue">▤</span></div><strong id="course-total">0</strong><small id="course-total-label">For selected course</small></article>
+      <article class="stat-card"><div class="stat-top"><span>ACTIVE COURSES</span><span class="stat-icon green">▱</span></div><strong id="active-courses">0</strong><small>In selected department</small></article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading"><div><h2>Student records</h2><p>Enrollment details for the selected department</p></div><span class="table-badge">LIVE DATA</span></div>
+      <div class="table-wrap"><table><thead><tr><th>STUDENT</th><th>ROLL NUMBER</th><th>COURSE</th><th>DEPARTMENT</th><th>STATUS</th></tr></thead><tbody id="records-body"></tbody></table></div>
+      <div id="empty-state" class="empty-state" hidden>No students found for these filters.</div>
+      <div class="panel-footer"><span id="table-summary"></span><span>Updated just now <i class="live-dot"></i></span></div>
+    </section>
+
+    <section class="panel course-panel">
+      <div class="panel-heading"><div><h2>Who's in this course?</h2><p id="course-subtitle">Students enrolled in the selected course</p></div><span class="people-icon">✳</span></div>
+      <div id="course-students" class="student-chips"></div>
+    </section>
+    <footer>Course Enrollment Management System <span>•</span> Student services</footer>
+  </main>
+</body>
+</html>
